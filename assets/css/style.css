@@ -309,9 +309,7 @@ a:hover {
   aspect-ratio: 5 / 4;
   border-radius: 24px;
   overflow: hidden;
-  background:
-    radial-gradient(120% 90% at 78% 18%, rgba(217, 242, 75, .30) 0%, rgba(217, 242, 75, 0) 55%),
-    linear-gradient(150deg, #1b212b 0%, var(--ink) 62%);
+  background: #f2f0e9;
   box-shadow: var(--shadow-md);
 }
 
