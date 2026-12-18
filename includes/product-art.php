@@ -1,10 +1,92 @@
 <?php
 /**
- * Inline SVG artwork for products, keyed by the products.image column.
- * No image files needed, so the store works offline and on any host.
+ * Product artwork.
+ *
+ * Each product carries an `image` key (shoe, hoodie, tee, ...). The key now maps to a
+ * real product photo in assets/products/<file>-900.webp (with a 450w variant), served
+ * locally. The inline SVG art is kept as a fallback for any key that has no photo file,
+ * so a half-uploaded host still renders a card instead of a broken image.
  */
 
-function product_art(string $key, string $class = ''): string
+/**
+ * Low-quality placeholders (24px wide, inlined) shown while the photo loads.
+ */
+function product_photo_lqip(string $key): string
+{
+    $map = [
+        'shoe' => 'data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBQCdASoYABgAPt1go0yopaMiMBgMARAbiWcAzFmLwm+2OOGmhzkStIZvF8Jtq4AAAP70yjzFRyAuTro245qVBq7TF3OorOkOK8SSKJ3vwwFAc7Ehhj1ZVtp+AaP9jVidU3YDb1rV8xszETgYDcI5bbsojcm24H4TPd9FgWffAl2lWtlrh90C7xG056AA',
+        'shoe-low' => 'data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABwBACdASoYABgAPt1aqE6opKOiMBgIARAbiWMAzdH/4B6H0UHhnZ2o2GQ2AAD+3lXUpfsLzZpOmDr+Ti3sC8oNhrehUPn0BmYIbtiTB2ye9jaYSBag+7Z9ve71graC1lRc/bn6Bj58OZXWIdvBAAAA',
+        'trainer' => 'data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBQCdASoYABgAPt1kqE2opaOiMBgIARAbiUABAgXOHWbY96wITTpXqw5czUDqYLgAAP70ytKhdM/5TyWsvPYAexdbISxYKd8Af8mIuPiss5IyVnRam41kmGaxAV2kR6Gn/K7pXU/+w5ZVgQbLe7EUvV7+Arfkl/W5gVEt0LXvwvaUUuNDojYNu6WfZc1dboAAAA==',
+        'hoodie' => 'data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACQBACdASoYABgAPt1cpU2opKMiMBgMARAbiUAZxwId+8EEd6vtv1xhc1a75AAA/vNq2q+zxF2ps+rSryPqFM5apUB6NPVohO/hNvQ6eyoH+15snU7PhJK1X/kxTkSfIxpzEpGuXQNHgAAA',
+        'tee' => 'data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAQAwCdASoYABgAPt1qrVEopiQiqAgBEBuJaQAAPaNA0AAA/vAVi3cffSvLFeCgTku6ypkgAAA=',
+        'shorts' => 'data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAAAwBQCdASoYABgAPt1cpkyopSOiMBgMARAbiWwAnS88FYJ1m1u4s0PqyUdKoJi/J7GTYAD+9+RP6k2+ivagC8ldGl+TwRnpBB7fTFE+rrBpjsVTY1TFvf42YFIH0I15VLfVrANMbfdI2sSMKMyTNOR3r1aZPzOgRnWyVcHwswsaHs9b2NfdklDUjuNI1L3Cq+Iqps85jO8EwRFxOtG886k77WnYtc+jn0OHyKYP/EoPXDH1YNMAAA==',
+        'cap' => 'data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACQBACdASoYABgAPt1kq0+opaOiKAqpEBuJaQAALmmzoHYYPveweYXjbBx9mAAA/cxhSOa4SU/SI/dtzCP4Ou5qwbmJy6TBIfZBAfkrP9NTIsqY7ktCVk00RYu/JSPtpaTpzp38IAAAAA==',
+        'backpack' => 'data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAQBQCdASoYABgAPt1cqUyopSQiKA1REBuJaQAD5IQ98G1GgUoqsGOZWq3E8FjXQYYAAP7oCB202Act4JRB03rTYOM2y5zMSwdw4B1lMML7lmO29vqlpPOH9685Kn0PCQeXmhN+EFDIAq+9Nu92o/LPJGPJDrn+L/KES94ls4aIfZ8DHPsPBU9KxSskLu/yTIxRwAAA',
+    ];
+    return $map[$key] ?? '';
+}
+
+/**
+ * Which photo file backs each artwork key.
+ */
+function product_photo_file(string $key): ?string
+{
+    $map = [
+        'shoe'     => 'shoe',
+        'shoe-low' => 'sneaker',
+        'trainer'  => 'trainer',
+        'hoodie'   => 'hoodie',
+        'tee'      => 'tee',
+        'shorts'   => 'shorts',
+        'cap'      => 'cap',
+        'backpack' => 'backpack',
+    ];
+    return $map[$key] ?? null;
+}
+
+/**
+ * Product photo markup, or '' when the key has no photo file on disk.
+ */
+function product_photo(string $key, string $class = '', string $alt = '', bool $eager = false): string
+{
+    $file = product_photo_file($key);
+    if ($file === null || !is_file(__DIR__ . '/../assets/products/' . $file . '-900.webp')) {
+        return '';
+    }
+    $labels = product_art_keys();
+    $alt = $alt !== '' ? $alt : ($labels[$key] ?? 'Product');
+    $base = u('assets/products/' . $file);
+    $cls = $class !== '' ? ' ' . htmlspecialchars($class, ENT_QUOTES) : '';
+    $loading = $eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+    $lqip = product_photo_lqip($key);
+
+    return '<img class="product-photo' . $cls . '"'
+        . ' src="' . e($base . '-900.webp') . '"'
+        . ' srcset="' . e($base . '-450.webp') . ' 450w, ' . e($base . '-900.webp') . ' 900w"'
+        . ' sizes="(max-width: 767px) 46vw, 22vw"'
+        . ' width="900" height="900"'
+        . ' alt="' . e($alt) . '"'
+        . ' ' . $loading . ' decoding="async"'
+        . ($lqip !== '' ? ' style="background-image:url(' . $lqip . ')"' : '')
+        . '>';
+}
+
+/**
+ * The artwork for a product: its photo when one exists, otherwise inline SVG.
+ */
+function product_art(string $key, string $class = '', string $alt = '', bool $eager = false): string
+{
+    $photo = product_photo($key, $class, $alt, $eager);
+    if ($photo !== '') {
+        return $photo;
+    }
+    return product_art_svg($key, $class);
+}
+
+/**
+ * Inline SVG artwork, keyed by the products.image column. Fallback only.
+ */
+function product_art_svg(string $key, string $class = ''): string
 {
     $art = [
         'shoe' => '<svg viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

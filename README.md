@@ -159,11 +159,39 @@ by accident, change the database password at your host and the admin password in
   on every form, `password_hash()` / `password_verify()` for the admin login.
 - **Stock** goes down when an order is placed (`GREATEST(stock - qty, 0)`), so the store never
   oversells in the demo.
-- Product artwork is inline SVG, so there are no image files to lose. Swap in photos by adding an
-  `<img>` in `includes/layout.php` (`product_card()`) and `product.php`.
+- Product artwork is a real photo per product, stored in `assets/products/` as WebP and served
+  from the site (nothing hotlinked). `includes/product-art.php` maps each product's `image` key to
+  its photo and falls back to the old inline SVG if a file is missing, so a half-uploaded host
+  still renders a card.
 - Prices are USD placeholders. Brand, products and prices are demo content.
 
 ## Demo data reset
 
 Re-running `install.php` refreshes the eight products and the admin account but keeps orders.
 To wipe everything, drop the tables in phpMyAdmin and run the installer again.
+
+## Product photos
+
+The eight cards use real product photos, stored in `assets/products/` as WebP
+(`<name>-900.webp` for desktop/retina, `<name>-450.webp` for phones). Nothing is hotlinked:
+every image is served from this project, so the page works offline and on any host.
+
+Each photo is cropped to a square, padded to a consistent margin, and shown with a tiny
+inline blur-up placeholder (a ~200-byte WebP data URI in the `style` attribute) while the
+full file loads. `srcset` + `sizes` pick the 450px file on phones and the 900px file on
+desktop. Files are 2-13 KB each, so the whole grid is under 200 KB.
+
+Source photos (free for commercial use, no attribution required, credited here anyway):
+
+| Card | Source |
+| --- | --- |
+| Aero Runner | Unsplash — https://images.unsplash.com/photo-1637437757614-6491c8e915b5 |
+| Court Low | Unsplash — https://images.unsplash.com/photo-1600185365778-7875a359b924 |
+| Dry Hoodie | Pexels — https://images.pexels.com/photos/6786666/pexels-photo-6786666.jpeg |
+| Mesh Tee | Unsplash — https://images.unsplash.com/photo-1651761179569-4ba2aa054997 |
+| Pro Shorts | Pexels — https://images.pexels.com/photos/39457661/pexels-photo-39457661/free-photo-of-red-casual-shorts-on-white-background-fashion-shoot.jpeg |
+| Field Cap | Unsplash — https://images.unsplash.com/photo-1691256676359-20e5c6d4bc92 |
+| Gym Backpack 24L | Unsplash — https://images.unsplash.com/photo-1596273501583-5bdb2c7220d9 |
+| Grip Trainer | Unsplash — https://images.unsplash.com/photo-1710643301117-4d738aeb1e69 |
+
+Unsplash License: https://unsplash.com/license · Pexels License: https://www.pexels.com/license/

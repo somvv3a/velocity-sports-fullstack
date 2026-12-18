@@ -39,7 +39,7 @@ admin_start('Products', $admin, 'products');
           <tbody>
             <?php foreach ($products as $product): ?>
             <tr>
-              <td><span class="admin-thumb <?= e($product['media']) ?>"><?= product_art((string) $product['image']) ?></span></td>
+              <td><span class="admin-thumb <?= e($product['media']) ?>"><?= product_art((string) $product['image'], '', (string) $product['name']) ?></span></td>
               <td>
                 <a href="<?= e(u('admin/product-edit.php?id=' . (int) $product['id'])) ?>"><strong><?= e($product['name']) ?></strong></a>
                 <?php if (!empty($product['badge'])): ?><span class="pill"><?= e($product['badge']) ?></span><?php endif; ?>

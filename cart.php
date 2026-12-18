@@ -83,7 +83,7 @@ page_start('Your bag');
                     <tr>
                       <td>
                         <div class="cart-item">
-                          <span class="cart-thumb <?= e($product['media']) ?>"><?= product_art((string) $product['image']) ?></span>
+                          <span class="cart-thumb <?= e($product['media']) ?>"><?= product_art((string) $product['image'], '', (string) $product['name']) ?></span>
                           <span>
                             <a class="cart-name" href="<?= e(u('product.php?id=' . (int) $product['id'])) ?>"><?= e($product['name']) ?></a>
                             <span class="cart-sku">SKU <?= e($product['sku']) ?></span>

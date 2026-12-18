@@ -73,7 +73,7 @@ page_start(
           <div class="col-lg-6">
             <div class="hero-media">
               <div class="hero-media-inner">
-                <?= product_art('shoe', 'hero-shoe') ?>
+                <?= product_art('shoe', 'hero-shoe', 'Aero Runner running shoe', true) ?>
                 <div class="hero-badge">
                   <span class="hero-badge-label">Aero Runner</span>
                   <span class="hero-badge-price"><?= e(money(129)) ?></span>

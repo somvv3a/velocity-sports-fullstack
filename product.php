@@ -42,7 +42,7 @@ page_start($product['name'], mb_substr(strip_tags((string) $product['description
           <div class="col-lg-6">
             <div class="product-media product-media-lg <?= e($product['media']) ?>">
               <?php if (!empty($product['badge'])): ?><span class="badge-flag"><?= e($product['badge']) ?></span><?php endif; ?>
-              <?= product_art((string) $product['image']) ?>
+              <?= product_art((string) $product['image'], '', (string) $product['name']) ?>
             </div>
           </div>
 

@@ -154,7 +154,7 @@ function product_card(array $product): void
     <article class="product-card">
       <a class="product-media <?= e($product['media']) ?>" href="<?= e(u('product.php?id=' . (int) $product['id'])) ?>">
         <?php if (!empty($product['badge'])): ?><span class="badge-flag"><?= e($product['badge']) ?></span><?php endif; ?>
-        <?= product_art((string) $product['image']) ?>
+        <?= product_art((string) $product['image'], '', (string) $product['name']) ?>
       </a>
       <div class="product-body">
         <p class="product-cat"><?= e($product['category_name'] ?? '') ?></p>
