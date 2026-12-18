@@ -53,7 +53,7 @@
 .empty-note { color: var(--muted); margin: 0; padding: 8px 0; }
 
 .product-media-lg { padding: 24px; border-radius: var(--radius); background: #fff; }
-.product-media-lg svg, .product-media-lg img { width: 100%; height: auto; max-height: 420px; object-fit: contain; border-radius: 12px; background-size: cover; background-repeat: no-repeat; background-position: center; }
+.product-media-lg svg, .product-media-lg img { width: 100%; height: auto; max-height: 420px; object-fit: contain; border-radius: 12px; background-size: contain; background-repeat: no-repeat; background-position: center; }
 .product-detail { padding: 32px 0 8px; }
 .crumbs { font-size: .85rem; color: var(--muted); margin-bottom: 18px; }
 .crumbs a { color: var(--muted); text-decoration: none; }
