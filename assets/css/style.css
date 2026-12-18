@@ -468,6 +468,9 @@ a:hover {
   display: block;
   object-fit: cover;
   object-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
   transition: transform .25s ease;
 }
 
