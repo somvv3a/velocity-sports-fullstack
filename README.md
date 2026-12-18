@@ -172,14 +172,17 @@ To wipe everything, drop the tables in phpMyAdmin and run the installer again.
 
 ## Product photos
 
-The eight cards use real product photos, stored in `assets/products/` as WebP
+All 23 cards use real product photos, stored in `assets/products/` as WebP
 (`<name>-900.webp` for desktop/retina, `<name>-450.webp` for phones). Nothing is hotlinked:
 every image is served from this project, so the page works offline and on any host.
 
-Each photo is cropped to a square, padded to a consistent margin, and shown with a tiny
+Every photo is cut out and placed on a pure white square, then scaled so the product's
+longest side is 69% of the frame. That one rule is what makes the grid read as a single
+shoot: same background, same margin, same weight card to card. Cards show a 4:3 crop of the
+square, so the product always sits inside the visible band. Each card also carries a tiny
 inline blur-up placeholder (a ~200-byte WebP data URI in the `style` attribute) while the
 full file loads. `srcset` + `sizes` pick the 450px file on phones and the 900px file on
-desktop. Files are 2-13 KB each, so the whole grid is under 200 KB.
+desktop. Files are 2-15 KB each, so the whole grid stays under 400 KB.
 
 Source photos (free for commercial use, no attribution required, credited here anyway):
 
