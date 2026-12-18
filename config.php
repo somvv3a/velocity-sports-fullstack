@@ -41,4 +41,4 @@ defined('SETUP_KEY')      or define('SETUP_KEY', 'velocity-setup');
 defined('DEBUG')          or define('DEBUG', false);
 
 // Bump this after changing CSS or JS so browsers fetch the new files.
-defined('ASSET_VERSION')  or define('ASSET_VERSION', '3');
+defined('ASSET_VERSION')  or define('ASSET_VERSION', '4');
