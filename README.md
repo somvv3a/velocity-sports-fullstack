@@ -196,5 +196,16 @@ Source photos (free for commercial use, no attribution required, credited here a
 | Field Cap | Unsplash — https://images.unsplash.com/photo-1691256676359-20e5c6d4bc92 |
 | Gym Backpack 24L | Unsplash — https://images.unsplash.com/photo-1596273501583-5bdb2c7220d9 |
 | Grip Trainer | Unsplash — https://images.unsplash.com/photo-1710643301117-4d738aeb1e69 |
+| Adidas Runner | Pexels — https://www.pexels.com/photo/stylish-adidas-gray-running-shoe-on-white-background-28879459/ |
+| Nike Runner | Pexels — https://www.pexels.com/photo/white-nike-running-shoes-1461048/ |
+| Adidas Gazelle | Pexels — https://www.pexels.com/photo/adidas-gazelle-indoor-core-black-sneakers-19737598/ |
+| Nike Dunk Low | Pexels — https://www.pexels.com/photo/black-and-white-nike-sneakers-11737178/ |
+| Nike Dunk High | Pexels — https://www.pexels.com/photo/a-pair-black-and-green-nike-sneakers-5413301/ |
+| Nike Air Max | Pexels — https://www.pexels.com/photo/nike-sneakers-lying-on-white-background-16947163/ |
+| Air Jordan 1 | Pexels — https://www.pexels.com/photo/sports-shoes-against-white-background-5710077/ |
+| Essential Tee | Pexels — https://www.pexels.com/photo/a-basic-white-t-shirt-18186106/ |
+| Studio Tee | Pexels — https://www.pexels.com/photo/white-t-shirt-hanging-on-a-rack-11671964/ |
+| Shadow Tee | Pexels — https://www.pexels.com/photo/a-black-shirt-hanging-on-the-wall-8532616/ |
+| Fresh Tee | Pexels — https://www.pexels.com/photo/flat-lay-of-mint-green-t-shirt-with-cotton-stems-34156905/ |
 
 Unsplash License: https://unsplash.com/license · Pexels License: https://www.pexels.com/license/
