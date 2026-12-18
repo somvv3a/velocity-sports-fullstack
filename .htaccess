@@ -1,0 +1,15 @@
+# Velocity Sports — Apache config for shared hosting.
+Options -Indexes
+
+# Never serve the config, the SQL files or the PHP includes directly.
+<FilesMatch "^(config.*\.php|.*\.sql|README\.md)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(includes|sql)/ - [F,L]
+</IfModule>
+
+# Friendly error page
+ErrorDocument 404 /index.php

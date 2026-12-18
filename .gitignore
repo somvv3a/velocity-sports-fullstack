@@ -1,0 +1,7 @@
+# Local secrets written by install.php. Never commit this file.
+config.local.php
+
+# Editor and OS noise
+*.log
+.DS_Store
+Thumbs.db
