@@ -309,15 +309,18 @@ a:hover {
   aspect-ratio: 5 / 4;
   border-radius: 24px;
   overflow: hidden;
-  background: #f2f0e9;
+  background: #fff;
   box-shadow: var(--shadow-md);
 }
 
 .hero-shoe {
-  width: 76%;
-  max-width: 460px;
+  width: 82%;
+  max-width: 480px;
   height: auto;
   color: var(--volt);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 .hero-badge {
@@ -458,7 +461,7 @@ a:hover {
   aspect-ratio: 4 / 3;
   padding: 0;
   overflow: hidden;
-  background: #f4f2ec;
+  background: #fff;
 }
 
 .product-media img,
